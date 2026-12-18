@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List — TP Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="todo-app">
+    <header class="app-header">
+      <h1>Mes tâches</h1>
+      <p class="subtitle">Gestionnaire simple avec sauvegarde automatique</p>
+    </header>
+
+    <form id="todo-form" class="todo-form" novalidate>
+      <label for="todo-input" class="sr-only">Nouvelle tâche</label>
+      <input
+        type="text"
+        id="todo-input"
+        name="task"
+        placeholder="Ajouter une tâche (Entrée ou bouton)..."
+        autocomplete="off"
+      >
+      <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+    <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+
+    <section class="toolbar" aria-label="Filtres et compteur">
+      <div class="filters" role="group" aria-label="Filtrer les tâches">
+        <button type="button" class="filter-btn active" data-filter="all">Toutes</button>
+        <button type="button" class="filter-btn" data-filter="active">Actives</button>
+        <button type="button" class="filter-btn" data-filter="completed">Terminées</button>
+      </div>
+      <p id="remaining-count" class="remaining-count">0 tâche restante</p>
+    </section>
+
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
